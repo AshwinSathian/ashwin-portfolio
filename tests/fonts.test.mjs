@@ -20,7 +20,8 @@ const cut = (name) => new Set(JSON.parse(fs.readFileSync(`src/fonts/${name}.code
 const bricolage = cut("bricolage-grotesque");
 const mono = cut("jetbrains-mono");
 // Drawn by the system font on purpose: JetBrains Mono's Latin cut has no arrow, and a post uses one inside inline code.
-const CODE_FALLBACK = new Set(["→"]);
+// The emoji is in a code sample about JSON escaping; emoji always come from the system's emoji font.
+const CODE_FALLBACK = new Set(["→", "🎉"]);
 const decode = (h) =>
   h.replace(/&#x([0-9a-f]+);/gi, (_, x) => String.fromCodePoint(parseInt(x, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d)).replace(/&(amp|lt|gt|quot|apos|nbsp);/g, " ");
 

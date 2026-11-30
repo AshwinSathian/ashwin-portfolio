@@ -660,6 +660,58 @@ export const auth = betterAuth({
     repo: { owner: "AshwinSathian", repo: "better-auth-mongoose" },
   },
   {
+    slug: "jig",
+    name: "jig",
+    category: "Claude Code plugin",
+    tagline: "A planning and verification harness for Claude Code. It writes the checks before the code and keeps “done” waiting until they’ve run.",
+    description: [
+      "On small tasks a current model already writes good code. In jig’s own evals, Claude Opus 5.5 with no plugin reused an existing helper, avoided an N+1 query, put auth on a new route and refused a package that doesn’t exist, every time. What it didn’t do was stop: it changed code on a guess when asked to “make the export faster”, and wrote a schema migration without asking. jig is built around those moments, and around the ways agent work goes wrong after the plan: a test edited until it passes, an install nobody vetted, and “done” with nothing run.",
+      "A one-line fix gets a four-line plan in chat. A feature gets a short plan file with a top half the owner approves (the outcome, decisions with reasons, one-way doors, open questions) and a bottom half the agent follows (slices, the files each may touch, executable checks). The checks are written from the spec before the code, and jig lint rejects a plan whose checks can’t fail. Hooks ask before a protected acceptance test is edited, before an install or a runner fetch, and before checks are loosened, and the Stop hook sends the agent back until jig verify has run on the files as they are now. A reviewer agent reads the plan and the diff in a fresh context.",
+      "It grew out of plan-engineering, a single planning skill, after an adversarial review against current research found it self-graded, sized in human hours and too long to review. The evals are published with their failures: calibrating the graders cut jig’s headline from 24 of 24 to 22 of 24, and the report says on which tasks no plugin could show a gain.",
+    ],
+    stack: ["JavaScript (Node 20+)", "Claude Code hooks", "SKILL.md", "GitHub Actions"],
+    facts: [
+      { label: "Release", value: "2.7.1, November 2026, MIT" },
+      { label: "Install", value: "claude plugin install jig@jig" },
+      { label: "CLI", value: "npx jig-plan doctor" },
+      { label: "Task evals", value: "22 of 24 against 18 with no plugin, at about 45% more cost per run" },
+    ],
+    highlights: [
+      {
+        title: "Checks written before the code, and protected",
+        detail:
+          "Acceptance checks are commands in checks.json, written from the spec. Once a plan is approved, an edit that drops a check, changes its command or unprotects a test asks first, and jig verify --record writes each result into the plan’s Log with the working-tree id it ran on.",
+      },
+      {
+        title: "“Done” needs evidence",
+        detail:
+          "If the working tree changed since the last jig verify, or the last run failed, the Stop hook sends the agent back. After three failures of the same check it tells the agent to stop and report what it tried. A builder that can’t finish as specified writes Blocked: and the session ends with the reason.",
+      },
+      {
+        title: "An install gate built from allowlists",
+        detail:
+          "Installs and runner fetches ask, with the package named and whether it is pinned. Two skips that security reviews kept getting past, a declared-install skip in 2.4.x and a heredoc skip in 2.6.x, were deleted. What remains skips the ask only for commands made entirely of allowlisted words, flags and characters.",
+      },
+      {
+        title: "Evals that can fail",
+        detail:
+          "Eight fixture tasks in four arms (no plugin, jig, plan mode, superpowers), three runs each. A test runs every grader against known-bad answers with no model calls, and three graders that couldn’t fail were found and fixed. The rerun, the one-way-door gate holding in 4 of 6 runs (plan mode held in 5 of 6), and a web task that showed no effect are all in the report.",
+      },
+    ],
+    links: {
+      github: "https://github.com/AshwinSathian/jig",
+      npm: "https://www.npmjs.com/package/jig-plan",
+    },
+    media: {
+      kind: "screenshot",
+      src: "/projects/jig/hero.png",
+      width: 960,
+      height: 380,
+      alt: "A terminal running jig verify. Check C1 fails with 7 !== 6, the Stop hook blocks the agent from finishing, and after the fix jig verify --record passes and prints Verified: S1 C1 pass.",
+    },
+    repo: { owner: "AshwinSathian", repo: "jig" },
+  },
+  {
     slug: "loupe",
     name: "loupe",
     category: "Design review skill",

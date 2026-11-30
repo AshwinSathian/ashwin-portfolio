@@ -30,6 +30,8 @@ export const STORIES: Record<string, string> = {
     "A ground-up rebuild of a 2018 Angular 7 typing game. Every decision in the new version traces back to a defect in the old one, and each is written down with its reasoning.",
   "better-auth-mongoose":
     "Better Auth’s MongoDB adapter skips Mongoose, so populate() breaks on anything it creates. This adapter uses real Mongoose models, closing a gap open on Better Auth’s GitHub since February 2025.",
+  jig:
+    "Coding agents write good code and then mark it done on their own word. jig writes the checks before the code and keeps the agent working until they’ve run, and its evals publish where it made no difference.",
   "humanize-writing-skill":
     "Claude’s prose is easy to spot, and banned-word lists go stale. This Claude Code skill shapes the writing while it happens, and every blind test round is published, including one it lost.",
 };
@@ -80,7 +82,7 @@ export const SECTIONS: Section[] = [
     title: "AI tooling",
     blurb: "Tools for working with language models.",
     tone: "blue",
-    slugs: ["loupe", "humanize-writing-skill"],
+    slugs: ["jig", "loupe", "humanize-writing-skill"],
     view: "rows",
     also: ["WorkDeck", "github-issue-analyzer", "angularjs-migration-copilot"],
   },

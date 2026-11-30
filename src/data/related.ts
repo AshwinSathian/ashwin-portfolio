@@ -12,6 +12,7 @@ export const PROJECT_POSTS: Record<string, string[]> = {
   minefield: ["a-minesweeper-hint-can-be-true-and-still-not-show-you-why"],
   nonet: ["every-move-in-nonet-is-a-list-of-cells-before-and-after"],
   typester: ["past-60-wpm-faster-typists-get-shorter-runs-in-typesters-rush"],
+  jig: ["a-coding-agents-hardest-skill-is-stopping"],
   "humanize-writing-skill": [
     "the-ai-tells-moved-my-tool-for-avoiding-them-hadnt",
     "why-humanize-my-writing-tools-dont-work",

@@ -671,7 +671,7 @@ export const auth = betterAuth({
     ],
     stack: ["JavaScript (Node 20+)", "Claude Code hooks", "SKILL.md", "GitHub Actions"],
     facts: [
-      { label: "Release", value: "2.8.0, December 2026, MIT" },
+      { label: "Release", value: "2.8.1, December 2026, MIT" },
       { label: "Install", value: "claude plugin install jig@jig" },
       { label: "CLI", value: "npx jig-plan doctor" },
       { label: "Task evals", value: "22 of 24 against 18 with no plugin, at about 45% more cost per run" },

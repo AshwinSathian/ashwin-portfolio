@@ -1,6 +1,7 @@
 ---
 title: "A coding agent's hardest skill is stopping"
 date: "2026-11-30"
+updatedAt: "2026-12-04"
 description: "I built jig, a planning and verification harness for Claude Code, then measured it against the model on its own. The model already handles most code-level traps. Where it fails is knowing when to stop, and the measurement made my own tool look worse before it was done."
 seoDescription: "jig plans, checks and gates coding-agent work in Claude Code. The evals: where a harness helps, where the model already wins, and graders that couldn't fail."
 tags: ["ai", "agents", "claude", "softwareengineering", "testing"]
@@ -33,6 +34,10 @@ The hooks cover what code can enforce:
 > block: jig (docs/plans/totals/PLAN.md): the last `jig verify` had failing checks (C1). Rounds so far: C1 (round 1 of 3). Fix the code, not the check, and verify again, or tell the user plainly they are failing; don't describe the slice as done.
 
 After three failures of the same check, the hook tells the agent to stop and bring the owner what it tried. A builder that can't finish as specified writes `Blocked: <reason>` in the plan's Log, and the session ends with the owner told why. A reviewer agent in a fresh context reads the plan before the build and the diff after it.
+
+All of those asks assume someone is there to answer them. Over 30 days of my own sessions, jig caused 366 of 597 permission prompts, and I approved 365. So since 2.8, when the session is unattended (auto, dontAsk or bypassPermissions mode), jig denies instead of asking, and the agent writes the question and the assumption it went ahead on into the plan's Log as a `Deferred:` line. I answer those in one sitting. An install still needs a name in the plan's Decisions before the auto-mode classifier even sees it, because in my test the classifier let a made-up package through.
+
+2.8 also adds `jig run`, which builds an approved plan one fresh `claude -p` session per slice while I'm away. A hook can't see `sed -i` rewriting a test, so each session runs in Claude Code's sandbox, where the checks, the protected tests and jig's own records can't be written. jig runs the checks itself after each session, in a separate worktree, and reviews the branch once at the end. On a two-slice test repo with Sonnet 5.5, a build session cost $0.12 to $0.23 over 11 runs.
 
 None of the hooks runs the repo's own commands, and none returns `allow`, so your own permission prompts still apply.
 

@@ -671,7 +671,7 @@ export const auth = betterAuth({
     ],
     stack: ["JavaScript (Node 20+)", "Claude Code hooks", "SKILL.md", "GitHub Actions"],
     facts: [
-      { label: "Release", value: "2.7.1, November 2026, MIT" },
+      { label: "Release", value: "2.8.0, December 2026, MIT" },
       { label: "Install", value: "claude plugin install jig@jig" },
       { label: "CLI", value: "npx jig-plan doctor" },
       { label: "Task evals", value: "22 of 24 against 18 with no plugin, at about 45% more cost per run" },
@@ -691,6 +691,11 @@ export const auth = betterAuth({
         title: "An install gate built from allowlists",
         detail:
           "Installs and runner fetches ask, with the package named and whether it is pinned. Two skips that security reviews kept getting past, a declared-install skip in 2.4.x and a heredoc skip in 2.6.x, were deleted. What remains skips the ask only for commands made entirely of allowlisted words, flags and characters.",
+      },
+      {
+        title: "Unattended runs",
+        detail:
+          "When nobody can answer, jig denies instead of asking and the agent logs the question as Deferred: for the owner. jig run builds an approved plan one sandboxed claude -p session per slice on a local branch, runs the checks itself after each, reviews the branch at the end, and writes a report with every denial and the cost of each session.",
       },
       {
         title: "Evals that can fail",

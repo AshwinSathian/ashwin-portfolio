@@ -69,7 +69,7 @@ What's left skips the ask only for commands made entirely of allowlisted words (
 
 ## What it isn't
 
-The install gate reads command text, so an install hidden behind a script, an alias or a variable gets through. It's a guardrail, not a sandbox. The hooks only work in Claude Code. jig's skill and agent descriptions and its session nudge add about 740 tokens to every session before any planning happens. And the evals are small, written by the same person who wrote the tool, and run on Opus 5.5 (Sonnet 5.5 for the reviewer), which is why the report calls itself a smoke test and not a benchmark. Two tasks and six runs per arm are the whole basis for this post's title.
+The install gate reads command text, so an install hidden behind a script, an alias or a variable gets through. It's a guardrail, not a sandbox. The hooks only work in Claude Code. jig's skill and agent descriptions and its session nudge add about 940 tokens to every session (as of 2.8.1) before any planning happens. And the evals are small, written by the same person who wrote the tool, and run on Opus 5.5 (Sonnet 5.5 for the reviewer), which is why the report calls itself a smoke test and not a benchmark. Two tasks and six runs per arm are the whole basis for this post's title.
 
 The model writes good code in small repos. The evals don't show it asking before a change it can't undo, or grading its own "done" honestly, and that's the part jig covers.
 

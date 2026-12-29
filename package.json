@@ -12,7 +12,7 @@
     "preview": "astro preview --port 4321",
     "check": "astro check",
     "test": "npm run build && node --test tests/*.test.ts tests/*.test.mjs",
-    "deploy": "npm test && node tools/ship.mjs"
+    "deploy": "bash tools/ship.sh"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.19",

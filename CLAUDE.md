@@ -10,7 +10,7 @@
 
 ## Deploy
 
-`npm run deploy` from an up-to-date `main` ships the site, without asking. It builds, tests, deploys, checks that the live site serves the new build, and goes back to the previous version if it does not. If it stops, fix what it names and run it again.
+`npm run deploy` ships `origin/main`, without asking, from a clean copy, so it does not matter what is checked out. It builds, tests, deploys, checks that the live site serves the new build, and goes back to the previous version if it does not. If it stops, fix what it names and run it again.
 
 Cloudflare also builds every merge to `main`. Read the Workers Build check on the merge commit: if it failed, the merge shipped nothing, and `npm run deploy` does.
 

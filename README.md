@@ -7,7 +7,7 @@ npm install
 npm run dev      # http://localhost:4321
 npm run build    # type-check, then build to dist/
 npm test         # build, then unit tests and a crawler-view check of dist/
-npm run deploy   # npm test, then deploy, check the live site and roll back if it is broken
+npm run deploy   # test origin/main in a clean copy, deploy it, check the live site and roll back if it is broken
 ```
 
 ## Where things live

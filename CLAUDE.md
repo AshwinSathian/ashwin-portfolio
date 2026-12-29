@@ -1,0 +1,21 @@
+# ashwinsathian.com
+
+`README.md` says where things live. `DESIGN.md` is the current design. Plans and specs in `docs/superpowers/` dated before 2026-11-10 describe the old Next.js site.
+
+## Check
+
+- `npm test` builds the site, then tests `dist/`. Run it after any change to copy, data or styles: it checks titles, descriptions, links, font coverage and byte budgets on every page.
+- One file: `node --test tests/fonts.test.mjs`. All but `tests/text.test.ts` read `dist/`, so run `npm run build` first or you test the last build.
+- `npm run check` is types only.
+
+## Deploy
+
+Don't assume a merge to `main` shipped the site: read the Workers Build check on the merge commit. If it failed, `npm run deploy` from an up-to-date `main` ships it.
+
+## Traps
+
+- A character missing from the font cut fails the tests. Reword, or add it to `tools/cut-fonts.sh` and rerun that script; don't raise a budget without a line in `DESIGN.md` saying why.
+- The CSP in `public/_headers` allows no inline scripts, and nothing may add a stylesheet link or a font preload. The tests enforce all three.
+- A new project goes in `PROJECTS` (`src/data/projects.ts`) and in a `SECTIONS` group (`src/data/home.ts`); the build fails if it is in only one. A new game goes in `src/data/games.ts`.
+- Game repositories are private, except the arcade's. Don't link to one or send readers to its README.
+- Take facts about a project from its own repository, not from existing copy here. That includes text no page shows: JSON-LD (`src/lib/schema.ts`), meta descriptions and `src/data/llms-base.md`.

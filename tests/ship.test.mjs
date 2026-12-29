@@ -61,7 +61,7 @@ async function ship(mode) {
     if (mode === "cut off" && existsSync(join(dir, "live/build.txt"))) return req.socket.destroy();
     const path = req.url.split("?")[0];
     const file = [path === "/" ? "/index.html" : path, `${path}.html`].map((f) => join(dir, "live", f)).find(existsSync);
-    res.writeHead(file ? 200 : 404).end(file && readFileSync(file));
+    res.writeHead(mode === "challenged" ? 403 : file ? 200 : 404).end(file && readFileSync(file));
   }).listen(0, "127.0.0.1");
   await once(site, "listening");
   const env = { ...process.env, MODE: mode, SHIP_WAIT: "0", SHIP_SITE: `http://127.0.0.1:${site.address().port}`, PATH: join(dir, "bin") + delimiter + process.env.PATH };
@@ -99,6 +99,7 @@ const cases = {
   "nothing is deployed while traffic is split": ["split before", 1, false],
   "nothing is rolled back when someone has split the traffic since": ["stale, split after", 1, true],
   "nothing is deployed when this machine cannot reach the site": ["unreachable", 1, false],
+  "nothing is deployed when Cloudflare challenges this machine": ["challenged", 1, false],
   "nothing is deployed when there is no version to go back to": ["never deployed", 1, false],
 };
 for (const [name, [mode, code, tried, rollback, says]] of Object.entries(cases)) test(name, async () => assert.deepEqual(await ship(mode), { code, tried, rollback, says }));

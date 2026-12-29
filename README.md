@@ -6,8 +6,8 @@ Personal site: writing, projects and work. Astro 7, Tailwind CSS 4, static outpu
 npm install
 npm run dev      # http://localhost:4321
 npm run build    # type-check, then build to dist/
-npm test         # unit tests, plus a crawler-view check of dist/ (build first)
-npm run deploy   # build, then wrangler deploy
+npm test         # build, then unit tests and a crawler-view check of dist/
+npm run deploy   # test origin/main in a clean copy, deploy it, check the live site and roll back if it is broken
 ```
 
 ## Where things live

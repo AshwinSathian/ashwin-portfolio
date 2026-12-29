@@ -10,7 +10,9 @@
 
 ## Deploy
 
-Don't assume a merge to `main` shipped the site: read the Workers Build check on the merge commit. If it failed, `npm run deploy` from an up-to-date `main` ships it.
+`npm run deploy` ships `origin/main`, without asking, from a clean copy, so it does not matter what is checked out. It builds, tests, deploys, checks that the live site serves the new build, and goes back to the previous version if it does not. If it stops, fix what it names and run it again. Run it in the background: it takes minutes, and once it has begun to change the live site it finishes whatever signal it gets.
+
+A merge to `main` ships by itself. Cloudflare's builder runs `npm test`, which also builds, and then `node tools/ship.mjs`, the script `npm run deploy` ends with, so the live site is checked and goes back if it is broken. Read the Workers Build check on the merge commit. If it failed, its log says whether the site went back or nothing was deployed; fix that, or run `npm run deploy` if the fault was in the builder.
 
 ## Traps
 
